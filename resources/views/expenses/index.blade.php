@@ -540,7 +540,7 @@
                     return;
                 }
 
-                const d = res.data;
+                const d = escapeData(res.data);
                 let photoHtml = '';
                 if (d.receipt_photo) {
                     photoHtml = `

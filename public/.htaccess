@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Never execute scripts from upload folders
+    RewriteRule ^(storage|uploads)/.*\.(php\d*|phtml|phar|pht|phps|cgi|pl|sh)(/|$) - [F,NC,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

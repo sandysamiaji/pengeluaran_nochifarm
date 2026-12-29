@@ -1751,7 +1751,7 @@
                     return;
                 }
 
-                const d = res.data;
+                const d = escapeData(res.data);
                 if (type === 'pemasukan') {
                     let itemsHtml = '';
                     if (d.items && d.items.length > 0) {

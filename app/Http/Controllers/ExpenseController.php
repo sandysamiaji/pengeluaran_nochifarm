@@ -304,7 +304,7 @@ class ExpenseController extends Controller
         $receiptPath = null;
         if ($request->hasFile('receipt_photo')) {
             $file = $request->file('receipt_photo');
-            $filename = 'nota_' . date('Ymd_His') . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+            $filename = 'nota_' . date('Ymd_His') . '_' . Str::random(6) . '.' . $file->extension();
             $file->move(public_path('uploads/expenses'), $filename);
             $receiptPath = 'uploads/expenses/' . $filename;
 
@@ -457,7 +457,7 @@ class ExpenseController extends Controller
             }
 
             $file = $request->file('receipt_photo');
-            $filename = 'nota_' . date('Ymd_His') . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+            $filename = 'nota_' . date('Ymd_His') . '_' . Str::random(6) . '.' . $file->extension();
             $file->move(public_path('uploads/expenses'), $filename);
             $expense->receipt_photo = 'uploads/expenses/' . $filename;
 

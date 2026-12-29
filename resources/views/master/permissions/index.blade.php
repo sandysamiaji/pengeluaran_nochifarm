@@ -374,7 +374,7 @@
             <div class="grid grid-cols-2 gap-2.5">
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Password</label>
-                    <input type="password" name="password" required minlength="6" placeholder="Minimal 6 karakter"
+                    <input type="password" name="password" required minlength="8" placeholder="Minimal 8 karakter"
                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-maroon-800">
                 </div>
                 <div>
@@ -447,7 +447,7 @@
             <div class="grid grid-cols-2 gap-2.5">
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Password Baru (Opsional)</label>
-                    <input type="password" name="password" minlength="6" placeholder="Kosongkan jika tetap"
+                    <input type="password" name="password" minlength="8" placeholder="Kosongkan jika tetap"
                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-maroon-800">
                 </div>
                 <div>

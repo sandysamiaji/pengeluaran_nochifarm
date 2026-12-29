@@ -37,7 +37,7 @@
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                     @forelse($templates as $tmpl)
-                    <button type="button" onclick="applyQuickTemplate('{{ $tmpl->category }}', '{{ $tmpl->subcategory }}', '{{ addslashes($tmpl->purpose) }}', {{ (float)$tmpl->amount }}, '{{ addslashes($tmpl->notes ?? '') }}')"
+                    <button type="button" onclick="applyQuickTemplate('{{ addslashes($tmpl->category) }}', '{{ addslashes($tmpl->subcategory) }}', '{{ addslashes($tmpl->purpose) }}', {{ (float)$tmpl->amount }}, '{{ addslashes($tmpl->notes ?? '') }}')"
                         class="px-2.5 py-1 bg-white hover:bg-rose-100/70 text-slate-700 hover:text-maroon-900 rounded-lg text-[11px] font-bold border border-rose-200 shadow-2xs transition-all flex items-center gap-1 active:scale-95"
                         title="Klik untuk mengisi: {{ $tmpl->purpose }} (Rp {{ number_format($tmpl->amount, 0, ',', '.') }})">
                         <span>{{ $tmpl->name }}</span>

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\LogAccessAttempts;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -25,7 +27,9 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Event::listen(Failed::class, fn (Failed $event) => LogAccessAttempts::record('LOGIN_GAGAL', [
+            'login' => $event->credentials['username'] ?? $event->credentials['email'] ?? null,
+        ]));
     }
 
     /**

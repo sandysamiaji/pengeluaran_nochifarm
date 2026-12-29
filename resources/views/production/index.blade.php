@@ -689,7 +689,7 @@
                     return;
                 }
 
-                const d = res.data;
+                const d = escapeData(res.data);
                 content.innerHTML = `
                     <div class="bg-gradient-to-br from-amber-50 to-orange-50/50 border border-amber-200/80 rounded-3xl p-5 text-center relative overflow-hidden">
                         <span class="text-[10.5px] font-extrabold text-amber-800 uppercase tracking-wider block">Total Panen Telur</span>

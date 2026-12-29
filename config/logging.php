@@ -65,6 +65,13 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'security' => [
+            'driver' => 'daily',
+            'path' => base_path('.logs/security.log'),
+            'level' => 'warning',
+            'days' => 90,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

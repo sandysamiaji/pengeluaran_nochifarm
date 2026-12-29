@@ -53,6 +53,15 @@
 
     <!-- Chart.js for Financial Trends & Breakdown (Local Asset with Fallback) -->
     <script src="{{ asset('js/chart.umd.min.js') }}"></script>
+    <script>
+        // Data server dipasang lewat innerHTML, jadi semua teks wajib di-escape lebih dulu
+        window.escapeData = v => {
+            if (typeof v === 'string') return v.replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`);
+            if (Array.isArray(v)) return v.map(window.escapeData);
+            if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, window.escapeData(x)]));
+            return v;
+        };
+    </script>
     <script>window.Chart || document.write('<script src="https://unpkg.com/chart.js/dist/chart.umd.js"><\/script>')</script>
 
     <style>

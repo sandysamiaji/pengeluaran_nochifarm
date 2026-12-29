@@ -174,13 +174,13 @@ class PermissionController extends Controller
             'name' => 'required|string|max:100',
             'username' => 'required|string|max:50|unique:users,username',
             'email' => 'required|email|max:100|unique:users,email',
-            'password' => 'required|string|min:6',
+            'password' => 'required|string|min:8',
             'role' => 'required|in:admin,user',
             'phone' => 'nullable|string|max:20',
         ], [
             'username.unique' => 'Username ini sudah digunakan di database farm.',
             'email.unique' => 'Email ini sudah terdaftar.',
-            'password.min' => 'Password minimal 6 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
         ]);
 
         $user = User::create([
@@ -212,7 +212,7 @@ class PermissionController extends Controller
             'name' => 'required|string|max:100',
             'username' => 'required|string|max:50|unique:users,username,' . $user->id,
             'email' => 'required|email|max:100|unique:users,email,' . $user->id,
-            'password' => 'nullable|string|min:6',
+            'password' => 'nullable|string|min:8',
             'role' => 'required|in:admin,user',
             'phone' => 'nullable|string|max:20',
         ]);
