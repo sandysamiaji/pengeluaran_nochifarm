@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Middleware\LogAccessAttempts;
 use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -30,6 +31,11 @@ class EventServiceProvider extends ServiceProvider
         Event::listen(Failed::class, fn (Failed $event) => LogAccessAttempts::record('LOGIN_GAGAL', [
             'login' => $event->credentials['username'] ?? $event->credentials['email'] ?? null,
         ]));
+        // Akun nonaktif sempat "login" sebelum ditolak controller, jadi jangan dicatat berhasil
+        Event::listen(Login::class, fn (Login $event) => LogAccessAttempts::record(
+            $event->user->is_active ? 'LOGIN_BERHASIL' : 'AKUN_NONAKTIF',
+            ['user' => $event->user->username]
+        ));
     }
 
     /**

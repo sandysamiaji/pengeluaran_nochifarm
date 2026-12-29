@@ -73,4 +73,28 @@ class SecurityTest extends TestCase
         @unlink(public_path($path));
         $this->assertStringEndsWith('.png', $path);
     }
+
+    public function test_login_page_records_gps_without_login(): void
+    {
+        $this->get('/login')->assertOk()->assertSee(route('lokasi'), false);
+        $this->post('/lokasi', ['gps' => '-6.200000,106.816666,12'])->assertNoContent();
+        $this->assertStringContainsString('BUKA_LOGIN', $this->securityLog());
+        $this->assertStringContainsString('"gps":"-6.200000,106.816666,12"', $this->securityLog());
+    }
+
+    public function test_login_records_gps_and_ignores_invalid_value(): void
+    {
+        $login = ['login' => $this->makeUser(['role' => 'admin'])->username, 'password' => 'rahasia-123'];
+
+        $this->post('/login', $login + ['gps' => '-6.200000,106.816666,12']);
+        $this->assertAuthenticated();
+        $this->assertStringContainsString('LOGIN_BERHASIL {"user":"' . $login['login'] . '"', $this->securityLog());
+        $this->assertStringContainsString('"gps":"-6.200000,106.816666,12"', $this->securityLog());
+
+        auth()->logout();
+        $this->post('/login', ['password' => 'salah', 'gps' => '<b>palsu</b>'] + $login);
+        $this->assertStringContainsString('LOGIN_GAGAL', $this->securityLog());
+        $this->assertStringNotContainsString('palsu', $this->securityLog());
+        $this->assertStringNotContainsString('rahasia-123', $this->securityLog());
+    }
 }

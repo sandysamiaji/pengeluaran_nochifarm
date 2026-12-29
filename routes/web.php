@@ -20,6 +20,12 @@ use App\Http\Controllers\PermissionController;
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.post');
+    // Lokasi GPS dari halaman login, tercatat walau orangnya tidak jadi login
+    Route::post('/lokasi', function () {
+        \App\Http\Middleware\LogAccessAttempts::record('BUKA_LOGIN');
+
+        return response()->noContent();
+    })->middleware('throttle:30,1,lokasi')->name('lokasi');
 });
 
 // =========================================================================

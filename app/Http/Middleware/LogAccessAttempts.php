@@ -39,6 +39,15 @@ class LogAccessAttempts
             'method' => request()->method(),
             'url' => Str::limit(request()->fullUrl(), 500),
             'agent' => Str::limit((string) request()->userAgent(), 200),
+            'gps' => self::gps(),
         ]));
+    }
+
+    /** "lintang,bujur,akurasi meter" dari form login, atau "ditolak" bila izin lokasi ditolak. */
+    private static function gps(): ?string
+    {
+        $gps = request()->input('gps');
+
+        return is_string($gps) && preg_match('/^(ditolak|-?\d{1,3}\.\d{1,8},-?\d{1,3}\.\d{1,8},\d{1,8})$/D', $gps) ? $gps : null;
     }
 }
